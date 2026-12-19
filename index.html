@@ -1,0 +1,664 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Bahi – books of account</title>
+
+<!-- Favicon and App Icon Links -->
+<link rel="icon" type="image/png" href="icon.png">
+<link rel="apple-touch-icon" href="icon.png">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Source+Serif+4:ital,opsz,wght@0,8..60,500;0,8..60,600;0,8..60,700;1,8..60,400&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#F5F2EB;
+  --paper:#FFFFFF;
+  --tint:#FAF8F3;
+  --ink:#171E29;
+  --ink-soft:#343E4E;
+  --mute:#667080;
+  --rule:#E3DDD2;
+  --rule-strong:#CFC6B7;
+  --red:#A92B2B;
+  --red-soft:rgba(169,43,43,.08);
+  --acc:#1E3A5F;
+  --acc-hover:#152B47;
+  --acc-soft:rgba(30,58,95,.08);
+  --accfg:#FFFFFF;
+  --shadow-sm:0 1px 2px rgba(23,30,41,.04),0 2px 6px rgba(23,30,41,.03);
+  --shadow-md:0 6px 20px rgba(23,30,41,.07),0 1px 3px rgba(23,30,41,.04);
+  --radius:10px;
+  --radius-sm:7px;
+  color-scheme:light;
+  box-sizing:border-box;
+}
+@media(prefers-color-scheme:dark){
+  :root:not([data-theme=light]){
+    --bg:#0E131C;
+    --paper:#161E2B;
+    --tint:#1C2636;
+    --ink:#EDEAE3;
+    --ink-soft:#C9D1DE;
+    --mute:#8E9AAE;
+    --rule:#263245;
+    --rule-strong:#36465F;
+    --red:#E26A63;
+    --red-soft:rgba(226,106,99,.13);
+    --acc:#8EB0EE;
+    --acc-hover:#A6C2F5;
+    --acc-soft:rgba(142,176,238,.12);
+    --accfg:#0E131C;
+    --shadow-sm:0 1px 2px rgba(0,0,0,.22);
+    --shadow-md:0 10px 26px rgba(0,0,0,.35);
+    color-scheme:dark;
+  }
+}
+:root[data-theme=dark]{
+  --bg:#0E131C;
+  --paper:#161E2B;
+  --tint:#1C2636;
+  --ink:#EDEAE3;
+  --ink-soft:#C9D1DE;
+  --mute:#8E9AAE;
+  --rule:#263245;
+  --rule-strong:#36465F;
+  --red:#E26A63;
+  --red-soft:rgba(226,106,99,.13);
+  --acc:#8EB0EE;
+  --acc-hover:#A6C2F5;
+  --acc-soft:rgba(142,176,238,.12);
+  --accfg:#0E131C;
+  --shadow-sm:0 1px 2px rgba(0,0,0,.22);
+  --shadow-md:0 10px 26px rgba(0,0,0,.35);
+  color-scheme:dark;
+}
+
+html{scroll-padding-top:calc(110px + env(safe-area-inset-top,0px));-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}
+*{box-sizing:border-box}
+body{
+  margin:0;
+  padding-bottom:env(safe-area-inset-bottom,0px);
+  background:var(--bg);
+  color:var(--ink);
+  font:15px/1.55 "Plus Jakarta Sans",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+}
+
+/* App Logo Styles */
+.brand-logo {
+  width: 32px;
+  height: 32px;
+  border-radius: 8px;
+  object-fit: cover;
+  box-shadow: 0 1px 3px rgba(0,0,0,0.15);
+  border: 1px solid var(--rule);
+  flex-shrink: 0;
+}
+.auth-logo {
+  width: 80px;
+  height: 80px;
+  border-radius: 18px;
+  object-fit: cover;
+  display: block;
+  margin: 0 auto 16px;
+  box-shadow: var(--shadow-md);
+  border: 1px solid var(--rule);
+}
+
+/* Sticky Masthead & Navigation */
+.topbar{
+  position:sticky;
+  top:0;
+  z-index:40;
+  padding-top:env(safe-area-inset-top,0px);
+  background:color-mix(in srgb,var(--paper) 90%,transparent);
+  backdrop-filter:blur(12px);
+  -webkit-backdrop-filter:blur(12px);
+  border-bottom:1px solid var(--rule);
+  box-shadow:0 1px 0 rgba(0,0,0,.02);
+}
+header{
+  max-width:860px;
+  margin:0 auto;
+  padding:14px 20px 10px;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:14px;
+}
+.brand{
+  display:flex;
+  align-items:center;
+  gap:10px;
+  min-width:0;
+}
+.brand b{
+  font:700 24px/1 "Source Serif 4",Georgia,serif;
+  letter-spacing:-.015em;
+  color:var(--ink);
+}
+.brand .sub{
+  font:italic 400 13.5px/1 "Source Serif 4",Georgia,serif;
+  color:var(--mute);
+  white-space:nowrap;
+  margin-left:2px;
+}
+.hdr-ctrl{
+  display:flex;
+  align-items:center;
+  gap:8px;
+  min-width:0;
+}
+#bk{
+  max-width:200px;
+  padding:7px 11px;
+  font-size:13.5px;
+  font-weight:500;
+  border-radius:var(--radius-sm);
+  background:var(--tint);
+  border:1px solid var(--rule-strong);
+  box-shadow:none;
+}
+.icon-btn{
+  flex:none;
+  width:34px;
+  height:34px;
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  border-radius:var(--radius-sm);
+  border:1px solid var(--rule);
+  background:var(--tint);
+  color:var(--ink-soft);
+  cursor:pointer;
+  font-size:15px;
+  transition:border-color .15s,background .15s,color .15s;
+}
+.icon-btn:hover{border-color:var(--rule-strong);color:var(--ink)}
+
+nav{
+  max-width:860px;
+  margin:0 auto;
+  display:flex;
+  gap:2px;
+  overflow-x:auto;
+  padding:0 16px;
+  scrollbar-width:none;
+}
+nav::-webkit-scrollbar{display:none}
+nav button{
+  flex:none;
+  background:none;
+  border:0;
+  color:var(--mute);
+  padding:10px 13px 11px;
+  cursor:pointer;
+  border-bottom:2px solid transparent;
+  font:500 13.5px/1.2 inherit;
+  letter-spacing:.005em;
+  transition:color .15s,border-color .15s;
+}
+nav button:hover{color:var(--ink)}
+nav button.on{
+  color:var(--ink);
+  border-color:var(--red);
+  font-weight:600;
+}
+
+/* Main Content */
+main{
+  max-width:860px;
+  margin:0 auto;
+  padding:22px 20px 96px;
+}
+h2{
+  font:600 25px/1.2 "Source Serif 4",Georgia,serif;
+  letter-spacing:-.015em;
+  margin:6px 0 16px;
+  color:var(--ink);
+}
+h3{
+  font:600 11.5px/1.3 inherit;
+  text-transform:uppercase;
+  letter-spacing:.08em;
+  color:var(--mute);
+  margin:26px 0 10px;
+  padding-bottom:6px;
+  border-bottom:1px solid var(--rule);
+}
+
+/* Period Bar */
+.bar{
+  display:inline-flex;
+  gap:8px;
+  align-items:center;
+  color:var(--ink-soft);
+  font-size:13px;
+  font-weight:500;
+  margin-bottom:14px;
+  padding:5px 8px 5px 12px;
+  background:var(--paper);
+  border:1px solid var(--rule);
+  border-radius:99px;
+  box-shadow:var(--shadow-sm);
+  flex-wrap:wrap;
+}
+.bar .link{padding:2px 8px;font-size:12.5px}
+
+/* Inputs & Controls */
+input,select,button{font:inherit;color:inherit}
+input,select,textarea{
+  background:var(--paper);
+  border:1px solid var(--rule-strong);
+  border-radius:var(--radius-sm);
+  padding:9px 11px;
+  min-width:0;
+  transition:border-color .15s,box-shadow .15s,background .15s;
+}
+textarea{font:inherit;color:inherit;resize:vertical}
+input:hover,select:hover,textarea:hover{border-color:var(--mute)}
+input:focus,select:focus,textarea:focus{
+  outline:none;
+  border-color:var(--acc);
+  box-shadow:0 0 0 3px var(--acc-soft);
+}
+input::placeholder,textarea::placeholder{color:var(--mute);opacity:.75}
+input[type=file]{
+  padding:6px 8px;
+  background:var(--tint);
+  border-style:dashed;
+  font-size:13.5px;
+  cursor:pointer;
+}
+input[type=file]::file-selector-button{
+  background:var(--paper);
+  color:var(--ink);
+  border:1px solid var(--rule-strong);
+  border-radius:6px;
+  padding:5px 11px;
+  margin-right:10px;
+  font:500 13px inherit;
+  cursor:pointer;
+  transition:background .15s,border-color .15s;
+}
+input[type=file]::file-selector-button:hover{
+  background:var(--acc-soft);
+  border-color:var(--acc);
+}
+
+label{
+  display:flex;
+  flex-direction:column;
+  gap:5px;
+  font-size:12.5px;
+  font-weight:500;
+  color:var(--mute);
+}
+.row{display:flex;gap:12px;flex-wrap:wrap;margin:10px 0;align-items:flex-end}
+.grow{flex:1;min-width:180px}
+
+/* Voucher / Invoice Type Chips */
+.chips{
+  display:flex;
+  gap:6px;
+  flex-wrap:wrap;
+  margin-bottom:14px;
+}
+.chip{
+  border:1px solid var(--rule-strong);
+  background:var(--paper);
+  color:var(--ink-soft);
+  border-radius:99px;
+  padding:6px 14px;
+  font-size:13.5px;
+  font-weight:500;
+  cursor:pointer;
+  transition:all .15s;
+}
+.chip:hover{border-color:var(--acc);color:var(--ink)}
+.chip.on{
+  background:var(--acc);
+  color:var(--accfg);
+  border-color:var(--acc);
+  box-shadow:var(--shadow-sm);
+}
+
+/* Line Item Rows */
+.ln{
+  display:grid;
+  grid-template-columns:1fr 72px 118px 34px;
+  gap:8px;
+  margin:8px 0;
+  align-items:center;
+}
+
+/* Buttons */
+.pri{
+  background:var(--acc);
+  color:var(--accfg);
+  border:0;
+  border-radius:var(--radius-sm);
+  padding:12px 20px;
+  font-weight:600;
+  letter-spacing:.01em;
+  cursor:pointer;
+  width:100%;
+  margin-top:14px;
+  box-shadow:var(--shadow-sm);
+  transition:background .15s,transform .08s,opacity .15s;
+}
+.pri:hover:not(:disabled){background:var(--acc-hover)}
+.pri:active:not(:disabled){transform:translateY(1px)}
+.pri:disabled{opacity:.42;cursor:not-allowed;box-shadow:none}
+
+.ghost{
+  background:var(--paper);
+  color:var(--ink-soft);
+  border:1px solid var(--rule-strong);
+  border-radius:var(--radius-sm);
+  padding:8px 14px;
+  font-size:13.5px;
+  font-weight:500;
+  cursor:pointer;
+  box-shadow:var(--shadow-sm);
+  transition:border-color .15s,background .15s,color .15s;
+}
+.ghost:hover{
+  border-color:var(--acc);
+  color:var(--ink);
+  background:var(--tint);
+}
+
+.x{
+  background:none;
+  border:1px solid transparent;
+  border-radius:6px;
+  color:var(--mute);
+  font-size:20px;
+  line-height:1;
+  height:36px;
+  cursor:pointer;
+  transition:color .15s,background .15s;
+}
+.x:hover{color:var(--red);background:var(--red-soft)}
+
+.link{
+  background:none;
+  border:0;
+  color:var(--acc);
+  font-size:13.5px;
+  font-weight:500;
+  cursor:pointer;
+  padding:4px 8px;
+  border-radius:5px;
+  transition:background .15s,opacity .15s;
+}
+.link:hover{background:var(--acc-soft)}
+.warn{color:var(--red)}
+.link.warn:hover{background:var(--red-soft)}
+
+/* Totals Strip */
+.tot{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:12px;
+  flex-wrap:wrap;
+  margin-top:14px;
+  padding:12px 16px;
+  background:var(--paper);
+  border:1px solid var(--rule);
+  border-left:3px solid var(--acc);
+  border-radius:var(--radius-sm);
+  font-size:14px;
+  font-weight:500;
+  font-variant-numeric:tabular-nums;
+  box-shadow:var(--shadow-sm);
+}
+
+/* Financial Tables */
+table{
+  width:100%;
+  border-collapse:separate;
+  border-spacing:0;
+  background:var(--paper);
+  border:1px solid var(--rule);
+  border-radius:var(--radius);
+  overflow:hidden;
+  font-variant-numeric:tabular-nums;
+  box-shadow:var(--shadow-sm);
+  margin:8px 0 4px;
+}
+th,td{
+  padding:10px 12px;
+  border-bottom:1px solid var(--rule);
+  text-align:left;
+  vertical-align:top;
+}
+th{
+  background:var(--tint);
+  font-weight:600;
+  color:var(--mute);
+  font-size:12px;
+  text-transform:uppercase;
+  letter-spacing:.05em;
+  white-space:nowrap;
+}
+tbody tr:last-child td,table tr:last-child td{border-bottom:0}
+tr:not(.sec):not(.tt):hover td{background:color-mix(in srgb,var(--tint) 70%,transparent)}
+td small{color:var(--mute);font-size:12px}
+.n{text-align:right;white-space:nowrap}
+.dr{border-left:3px double var(--red)}
+.cr{border-left:1px solid var(--red)}
+tr.sec td{
+  background:var(--tint);
+  font-weight:600;
+  font-size:12px;
+  text-transform:uppercase;
+  letter-spacing:.06em;
+  color:var(--mute);
+  padding-top:12px;
+  padding-bottom:8px;
+}
+tr.tt td{
+  background:var(--tint);
+  font-weight:700;
+  color:var(--ink);
+  border-top:1.5px solid var(--ink);
+  border-bottom:3px double var(--ink);
+}
+
+/* Ledger List Items */
+.item{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:12px;
+  padding:12px 14px;
+  margin-bottom:6px;
+  border:1px solid var(--rule);
+  border-radius:var(--radius-sm);
+  cursor:pointer;
+  background:var(--paper);
+  width:100%;
+  text-align:left;
+  font-variant-numeric:tabular-nums;
+  box-shadow:var(--shadow-sm);
+  transition:border-color .15s,transform .1s,background .15s;
+}
+.item:hover{
+  border-color:var(--acc);
+  background:var(--tint);
+}
+.item span:first-child{font-weight:500;color:var(--ink)}
+.item .n{font-weight:600;color:var(--ink-soft)}
+
+/* Day Book & Company Cards */
+.v{
+  padding:14px 16px;
+  margin-bottom:10px;
+  background:var(--paper);
+  border:1px solid var(--rule);
+  border-radius:var(--radius);
+  box-shadow:var(--shadow-sm);
+  line-height:1.65;
+}
+.v b{color:var(--ink);font-weight:600}
+.v small,.mute{color:var(--mute);font-size:13px}
+.v .link{margin-top:6px;margin-right:4px;padding:4px 8px 4px 0}
+
+/* Printable Invoice Sheet */
+.doc{
+  background:var(--paper);
+  padding:28px 30px;
+  border:1px solid var(--rule);
+  border-radius:var(--radius);
+  margin-top:14px;
+  box-shadow:var(--shadow-md);
+}
+.doc h2{
+  text-transform:uppercase;
+  letter-spacing:.08em;
+  font-size:18px;
+  border-top:1px solid var(--rule);
+  border-bottom:1px solid var(--rule);
+  padding:8px 0;
+}
+
+/* Toast Notification */
+#toast{
+  position:fixed;
+  left:50%;
+  bottom:calc(24px + env(safe-area-inset-bottom,0px));
+  transform:translate(-50%,8px);
+  background:var(--ink);
+  color:var(--bg);
+  padding:10px 18px;
+  border-radius:99px;
+  font-size:13.5px;
+  font-weight:500;
+  box-shadow:var(--shadow-md);
+  opacity:0;
+  transition:opacity .2s ease,transform .2s ease;
+  pointer-events:none;
+  z-index:100;
+}
+#toast.on{opacity:1;transform:translate(-50%,0)}
+
+/* Auth Gate & Sync Indicator */
+#auth-gate{
+  position:fixed;
+  inset:0;
+  z-index:200;
+  background:var(--bg);
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  padding:20px;
+}
+#auth-gate.hide{display:none}
+.auth-card{
+  width:100%;
+  max-width:380px;
+  background:var(--paper);
+  border:1px solid var(--rule);
+  border-radius:var(--radius);
+  padding:28px 24px;
+  box-shadow:var(--shadow-md);
+}
+.auth-card h2{margin:0 0 4px; text-align:center}
+.auth-card p{margin:0 0 18px;color:var(--mute);font-size:13.5px; text-align:center}
+.auth-card label{margin-bottom:12px}
+#sync-dot{
+  font-size:12px;
+  color:var(--mute);
+  padding:4px 9px;
+  border:1px solid var(--rule);
+  border-radius:99px;
+  background:var(--tint);
+  white-space:nowrap;
+}
+
+:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+
+@media(max-width:540px){
+  header{padding:12px 14px 8px}
+  .brand .sub{display:none}
+  #bk{max-width:130px}
+  #sync-dot{display:none}
+  main{padding:16px 14px 84px}
+  .doc{padding:18px 14px}
+  th,td{padding:8px 9px;font-size:13.5px}
+}
+
+@media print{
+  .topbar,header,nav,.noprint,#toast,#auth-gate{display:none!important}
+  :root{--bg:#fff;--paper:#fff;--tint:#fff;--ink:#000;--ink-soft:#222;--mute:#444;--rule:#bbb;--rule-strong:#999;--shadow-sm:none;--shadow-md:none}
+  body{background:#fff;padding:0;font-size:12.5px}
+  main{padding:0;max-width:none}
+  .doc{border:0;padding:0;margin:0;box-shadow:none;border-radius:0}
+  table{border-collapse:collapse;border-radius:0;box-shadow:none}
+  tr.tt td{background:#fff}
+}
+</style>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
+<script src="https://www.gstatic.com/firebasejs/13.5.1/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/13.5.1/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/13.5.1/firebase-firestore-compat.js"></script>
+</head>
+<body>
+<div id="auth-gate">
+  <form class="auth-card" id="auth-form">
+    <img src="icon.png" alt="Bahi Logo" class="auth-logo">
+    <h2>Bahi</h2>
+    <p>Sign in to access your books and sync across devices.</p>
+    <label>Email<input type="email" id="auth-email" required autocomplete="username" placeholder="you@example.com"></label>
+    <label>Password<input type="password" id="auth-pass" required autocomplete="current-password" placeholder="••••••••"></label>
+    <p id="auth-err" class="warn" style="margin:6px 0 0;min-height:18px"></p>
+    <button class="pri" type="submit" id="auth-btn">Unlock books</button>
+  </form>
+</div>
+
+<div class="topbar">
+  <header>
+    <div class="brand">
+      <img src="icon.png" alt="Bahi Logo" class="brand-logo">
+      <b>Bahi</b>
+      <span class="sub">Books of account</span>
+    </div>
+    <div class="hdr-ctrl">
+      <select id="bk" aria-label="Switch books"></select>
+      <span id="sync-dot" title="Cloud sync status">Locked</span>
+      <button id="thm" class="icon-btn" type="button" aria-label="Switch color theme" title="Switch light / dark theme">◐</button>
+      <button id="out-btn" class="icon-btn" type="button" aria-label="Sign out" title="Sign out" style="display:none">⎋</button>
+    </div>
+  </header>
+  <nav id="nav"></nav>
+</div>
+<main id="app"></main>
+<div id="toast"></div>
+<script>
+let K='bahi.v1';const GR=[['Capital Account','L'],['Loans','L'],['Current Liabilities','L'],['Duties & Taxes','L'],['Sundry Creditors','L'],['Fixed Assets','A'],['Stock-in-hand','A'],['Sundry Debtors','A'],['Bank Accounts','A'],['Cash-in-hand','A'],['Current Assets','A'],['Sales Accounts','I'],['Direct Incomes','I'],['Indirect Incomes','I'],['Purchase Accounts','E'],['Direct Expenses','E'],['Indirect Expenses','E']];
+const TYPES=['Payment','Receipt','Journal','Contra','Sales','Purchase','Debit Note','Credit Note'],PFX={Payment:'PMT',Receipt:'RCT',Journal:'JNL',Contra:'CNT',Sales:'SLS',Purchase:'PUR','Debit Note':'DBN','Credit Note':'CRN',Production:'PRD'};
+const fy=()=>{const d=new Date(),y=d.getMonth()<3?d.getFullYear()-1:d.getFullYear();return{from:y+'-04-01',to:(y+1)+'-03-31'}};
+const fresh=()=>({co:'My company',p:fy(),ledgers:[{id:'l1',name:'Cash',g:'Cash-in-hand',ob:0},{id:'l2',name:'Capital',g:'Capital Account',ob:0},{id:'l3',name:'Sales',g:'Sales Accounts',ob:0},{id:'l4',name:'Purchases',g:'Purchase Accounts',ob:0}],v:[],items:[],cos:[],lk:{mode:'auto',upto:''}});
+let B=[],CB='';try{B=JSON.parse(localStorage.getItem('bahi.books'))||[]}catch(e){}
+if(!B.length){let o=null;try{o=localStorage.getItem('bahi.v1')}catch(e){}B=[{id:'b1',n:'My company'}];try{if(o){localStorage.setItem('bahi.b.b1',o);B[0].n=JSON.parse(o).co||'My company'}localStorage.setItem('bahi.books',JSON.stringify(B))}catch(e){}}
+try{CB=localStorage.getItem('bahi.cur')}catch(e){}if(!B.some(b=>b.id==CB))CB=B[0].id;K='bahi.b.'+CB;
+let S;try{S=JSON.parse(localStorage.getItem(K))}catch(e){}S=S||fresh();
+let DEV='d'+Math.random().toString(36).slice(2,7);try{DEV=localStorage.getItem('bahi.dev')||(localStorage.setItem('bahi.dev',DEV),DEV)}catch(e){}
+let save=()=>{try{localStorage.setItem(K,JSON.stringify(S))}catch(e){}};
+const $=s=>document.querySelector(s),esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const uid=()=>Math.random().toString(36).slice(2,9),nat=g=>(GR.find(x=>x[0]==g)||[0,'A'])[1],isAL=g=>'AL'.includes(nat(g));
+const nm=id=>(S.ledgers.find(l=>l.id==id)||{name:'(deleted)'}).name,toP=s=>Math.round(parseFloat(String(s).replace(/,/g,''))*100)||0;
+const fmt=p=>(Math.abs(p)/100).toLocaleString('en-IN',{minimumFractionDigits:2,maximumFractionDigits:2}),drcr=p=>p?fmt(p)+(p>0?' Dr':' Cr'):'0.00';
+const asc=(a,b)=>a.date<b.date?-1:a.date>b.date?1:a.ts-b.ts,inP=v=>v.date>=S.p.from&&v.date<=S.p.to,no=v=>PFX[v.type]+'-'+v.no;
+const blank=(type,date)=>({type,date:date||new Date().toISOString().slice(0,10),narr:'',auto:'',lines:[{l:'',s:type=='Receipt'?'Cr':'Dr',a:''},{l:'',s:type=='Receipt'?'Dr':'Cr',a:''}]});
+let E=blank('Payment'),view='entry',arg=null;
+function calc(){const m={};calc.pre=0;S.ledgers.forEach(l=>m[l.id]={l,op:isAL(l.g)?l.ob:0,dr:0,cr:0});
+S.v.forEach(v=>v.lines.forEach(x=>{const r=m[x.l];if(!r)return;if(v.date<S.p.from){if(isAL(r.l.g))r.op+=x.dr-x.cr;else calc.pre+=x.dr-x.cr}else if(v.date<=S.p.to){r.dr+=x.dr;r.cr+=x.cr}}));
+Object.values(m).forEach(r=>r.cl=r.op+r.dr-r.cr);return m}
+const cols=p=>`<td class="n
